@@ -89,6 +89,7 @@ Read this first. **Blockers must be answered before the related code is written.
 | T-05 | Every money-moving request carries an idempotency key. | Prevents double execution on retry. |
 | T-06 | The web app proxies `/api` to the backend, so both share one origin. | Cookies work without cross-site settings. |
 | T-07 | Price providers sit behind one adapter interface. | A source can change (if gold-api.com proves unsuitable) without touching business logic. |
+| T-08 | API tests run on Vitest with `unplugin-swc`, not Jest. | NestJS 12 ships as ES modules, which Jest could not load without its experimental mode. Without the SWC plugin, Vitest leaves constructor-injected dependencies `undefined`. |
 
 ## 4. Rejected alternatives
 

@@ -96,6 +96,7 @@ REST under `/api/v1`, JSON, documented with OpenAPI. Money travels as strings. E
 - Structured logs with request id; secrets, tokens, OTPs and passwords redacted (except the development OTP fallback).
 - Configuration from environment variables, validated at startup:
   `MONGODB_URI, JWT_SECRET, WEB_ORIGIN, RESEND_API_KEY, MAIL_FROM, ADMIN_EMAIL, ADMIN_PASSWORD, CRYPTO_SOURCE_URL, METALS_SOURCE_URL, FX_FALLBACK_RATE, PRICE_POLL_SECONDS, PRICE_STALE_SECONDS`.
+  `PORT` is also read (default 3000). Optional values: `RESEND_API_KEY` (required in production, SEC-7), `FX_FALLBACK_RATE` (display only). `JWT_SECRET` must be at least 32 characters; `PRICE_POLL_SECONDS` is 30–60 and `PRICE_STALE_SECONDS` defaults to 3 × the poll interval.
 
 ## 9. Caching
 

@@ -6,7 +6,7 @@ Tests are written with each feature, not at the end.
 
 | Layer | Tool |
 |---|---|
-| API unit and integration | Jest, Supertest |
+| API unit and integration | Vitest with unplugin-swc (Nest decorators and DI), Supertest |
 | Database in tests | `mongodb-memory-server` as a replica set |
 | Shared and web unit | Vitest, Testing Library |
 | End to end | Playwright (desktop and mobile viewports) |

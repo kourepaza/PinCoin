@@ -25,7 +25,8 @@ Error shape:
 | 409 | `INSUFFICIENT_BALANCE`, `QUOTE_EXPIRED`, `QUOTE_USED`, `INVALID_STATE`, `ALREADY_EXISTS`, `IDEMPOTENCY_CONFLICT`, `REVERSAL_NOT_POSSIBLE` |
 | 422 | `AMOUNT_BELOW_MIN`, `AMOUNT_ABOVE_MAX`, `INVALID_PRECISION`, `ASSET_DISABLED` |
 | 429 | `RATE_LIMITED` |
-| 503 | `PRICE_UNAVAILABLE` (stale or failed feed) |
+| 500 | `INTERNAL_ERROR` (generic message only; no stack trace or internal detail) |
+| 503 | `PRICE_UNAVAILABLE` (stale or failed feed), `SERVICE_UNAVAILABLE` (`/health` when the database does not answer) |
 
 ## Auth
 
