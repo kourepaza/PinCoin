@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* Theme switching is driven by the `dark` class that the inline script and ThemeProvider
+   put on <html> (D-26), not by the OS media query alone. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens — UI_UX_SPECIFICATION.md §4.
+ * Spacing uses Tailwind's default 4px grid; radii are 16px cards / 10px controls.
+ * Both palettes are CSS variables so the same components work in either theme.
+ */
+:root {
+  color-scheme: light;
+
+  --background: #f4f6fb;
+  --background-glow:
+    radial-gradient(60% 50% at 50% 0%, rgb(79 70 229 / 0.1), transparent 70%),
+    radial-gradient(40% 35% at 100% 0%, rgb(166 124 0 / 0.08), transparent 70%);
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-foreground: #ffffff;
+  --metal: #a67c00;
+  --up: #15803d;
+  --down: #b91c1c;
+  --border: rgb(15 23 42 / 0.12);
+  --surface-solid: #ffffff;
+
+  /* Glass: white 70%, blur 16px, border black 8% */
+  --glass-bg: rgb(255 255 255 / 0.7);
+  --glass-solid-bg: #ffffff;
+  --glass-border: rgb(0 0 0 / 0.08);
+  --glass-blur: 16px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0b0f1a;
+  --background-glow:
+    radial-gradient(60% 50% at 50% 0%, rgb(99 102 241 / 0.22), transparent 70%),
+    radial-gradient(40% 35% at 100% 0%, rgb(99 102 241 / 0.1), transparent 70%);
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-foreground: #ffffff;
+  --metal: #d4a72c;
+  --up: #22c55e;
+  --down: #ef4444;
+  --border: rgb(255 255 255 / 0.14);
+  --surface-solid: #151b2b;
+
+  /* Glass: white 6%, blur 16px, border white 12% */
+  --glass-bg: rgb(255 255 255 / 0.06);
+  --glass-solid-bg: #151b2b;
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-blur: 16px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-metal: var(--metal);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-border: var(--border);
+  --color-surface-solid: var(--surface-solid);
+  --color-glass: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+
+  /* The CSS variables are set on <html> by next/font/local (src/lib/fonts.ts). */
+  --font-sans: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-numeric: var(--font-numeric-latin), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    min-height: 100dvh;
+    background-color: var(--background);
+    background-image: var(--background-glow);
+    background-attachment: fixed;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+}
+
+@layer components {
+  /* Glass is for cards, bars and dialogs only; tables and inputs stay on solid surfaces. */
+  .glass {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+/* Without backdrop-filter the translucent glass could become unreadable: use an opaque surface. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: var(--glass-solid-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

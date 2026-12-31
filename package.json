@@ -11,7 +11,8 @@
     "dev": "npm run dev --workspaces --if-present",
     "dev:web": "npm run dev -w apps/web",
     "dev:api": "npm run dev -w apps/api",
-    "build": "npm run build -w @pincoin/shared && npm run build -w @pincoin/api",
+    "build": "npm run build -w @pincoin/shared && npm run build -w @pincoin/api && npm run build -w @pincoin/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
   },
